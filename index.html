@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="E-Coupé">
+<meta name="theme-color" content="#0a0a0f">
+<title>E-Coupé Sparziel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --accent:#00c98d;
+    --accent2:#00a3f4;
+    --bg:#0a0a0f;
+    --card:#13131a;
+    --card2:#1a1a24;
+    --border:#1e1e2e;
+    --text:#e8e8f0;
+    --muted:#6b6b8a;
+    --red:#ff6b6b;
+  }
+  html,body{
+    height:100%;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    overflow-x:hidden;
+  }
+  body{
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+  .app{
+    max-width:430px;
+    margin:0 auto;
+    min-height:100vh;
+    padding:0 0 40px;
+  }
+
+  /* Header */
+  .header{
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    padding:calc(env(safe-area-inset-top, 0px) + 16px) 20px 16px;
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between}
+  .header-left{}
+  .header-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    background:rgba(0,201,141,0.1);
+    border:1px solid rgba(0,201,141,0.25);
+    border-radius:20px;padding:3px 10px;
+    font-size:11px;font-weight:500;color:var(--accent);
+    margin-bottom:4px;
+  }
+  .pulse{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+  .header-title{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.5px}
+  .header-sub{font-size:12px;color:var(--muted);margin-top:1px}
+  .header-icon{font-size:36px;opacity:0.9;line-height:1}
+
+  /* Progress */
+  .progress-block{
+    margin:16px 16px 0;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    padding:20px;
+  }
+  .progress-block::before{
+    content:'';display:block;
+    height:3px;
+    background:linear-gradient(90deg,var(--accent2),var(--accent));
+    margin:-20px -20px 16px;
+  }
+  .big-amount{
+    font-family:'Rajdhani',sans-serif;
+    font-size:48px;font-weight:700;
+    color:var(--accent);
+    line-height:1;
+  }
+  .amount-sub{font-size:13px;color:var(--muted);margin-top:4px;margin-bottom:16px}
+  .track{background:rgba(255,255,255,0.06);border-radius:10px;height:16px;overflow:visible;position:relative;margin-bottom:8px}
+  .fill{
+    height:100%;border-radius:10px;
+    background:linear-gradient(90deg,var(--accent2),var(--accent));
+    transition:width 0.7s cubic-bezier(.4,0,.2,1);
+    position:relative;min-width:0;
+  }
+  .fill-dot{
+    position:absolute;right:-7px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;
+    background:var(--accent);border-radius:50%;
+    border:3px solid var(--card);
+    box-shadow:0 0 10px rgba(0,201,141,0.5);
+  }
+  .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+  /* Stats */
+  .stats-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:10px;margin:10px 16px 0;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:14px 16px;
+  }
+  .stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+  .stat-val{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700}
+  .stat-val.g{color:var(--accent)}
+  .stat-val.r{color:var(--red)}
+
+  /* Input */
+  .input-block{
+    margin:10px 16px 0;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:20px;padding:20px;
+  }
+  .section-label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px}
+  .input-row{display:flex;gap:8px;margin-bottom:10px}
+  .euro-input{
+    flex:1;
+    background:rgba(255,255,255,0.05);
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    color:var(--text);
+    font-size:20px;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    outline:none;
+    transition:border-color 0.2s;
+    -webkit-appearance:none;
+  }
+  .euro-input:focus{border-color:var(--accent)}
+  .euro-input::placeholder{color:var(--muted);font-size:15px;font-family:'DM Sans',sans-serif;font-weight:400}
+  .btn-add{
+    background:var(--accent);color:#0a0a0f;
+    border:none;border-radius:12px;
+    padding:14px 20px;font-size:15px;font-weight:600;
+    cursor:pointer;white-space:nowrap;
+    font-family:'DM Sans',sans-serif;
+    transition:transform 0.1s,background 0.15s;
+    -webkit-appearance:none;
+  }
+  .btn-add:active{transform:scale(0.96);background:#00e8a3}
+  .btn-sub-row{display:flex;gap:8px;margin-bottom:12px}
+  .btn-sub{
+    flex:1;
+    background:rgba(255,107,107,0.1);
+    border:1px solid rgba(255,107,107,0.25);
+    border-radius:12px;padding:10px;
+    color:var(--red);font-size:13px;font-weight:500;
+    cursor:pointer;font-family:'DM Sans',sans-serif;
+    -webkit-appearance:none;
+  }
+  .btn-sub:active{background:rgba(255,107,107,0.2)}
+  .quick-row{display:flex;gap:6px;flex-wrap:wrap}
+  .qb{
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-radius:10px;padding:8px 14px;
+    font-size:13px;font-family:'Rajdhani',sans-serif;font-weight:600;
+    color:var(--muted);cursor:pointer;
+    transition:all 0.15s;
+    -webkit-appearance:none;
+  }
+  .qb:active{background:rgba(0,201,141,0.12);border-color:rgba(0,201,141,0.3);color:var(--accent)}
+
+  /* History */
+  .hist-block{
+    margin:10px 16px 0;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:20px;padding:20px;
+  }
+  .hist-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .clear-btn{
+    font-size:12px;color:var(--red);opacity:0.6;
+    background:none;border:none;cursor:pointer;
+    font-family:'DM Sans',sans-serif;
+    -webkit-appearance:none;
+  }
+  .clear-btn:active{opacity:1}
+  .hist-list{display:flex;flex-direction:column;gap:6px}
+  .hi{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 14px;background:rgba(255,255,255,0.03);
+    border-radius:10px;
+  }
+  .hi-left{}
+  .hi-name{font-size:14px;font-weight:500}
+  .hi-date{font-size:11px;color:var(--muted);margin-top:1px}
+  .hi-amt{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700}
+  .hi-amt.p{color:var(--accent)}
+  .hi-amt.n{color:var(--red)}
+  .hist-empty{text-align:center;color:var(--muted);font-size:13px;padding:20px 0}
+
+  /* Toast */
+  .toast{
+    position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);
+    left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--card2);border:1px solid var(--border);
+    border-radius:50px;padding:10px 20px;
+    font-size:13px;font-weight:500;color:var(--text);
+    opacity:0;transition:all 0.3s;z-index:100;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Celebrate overlay */
+  .overlay{
+    display:none;position:fixed;inset:0;
+    background:rgba(0,0,0,0.9);z-index:200;
+    align-items:center;justify-content:center;
+    flex-direction:column;
+  }
+  .overlay.show{display:flex}
+  .cel-box{
+    background:var(--card);border:2px solid var(--accent);
+    border-radius:24px;padding:36px 28px;
+    text-align:center;max-width:320px;width:90%;
+  }
+  .cel-emoji{font-size:56px;margin-bottom:12px;display:block}
+  .cel-title{font-family:'Rajdhani',sans-serif;font-size:38px;font-weight:700;color:var(--accent);margin-bottom:8px}
+  .cel-text{color:var(--muted);font-size:14px;line-height:1.6}
+  .cel-close{
+    margin-top:24px;
+    background:var(--accent);color:#0a0a0f;
+    border:none;border-radius:12px;padding:14px 28px;
+    cursor:pointer;font-weight:700;font-size:15px;
+    font-family:'DM Sans',sans-serif;
+    -webkit-appearance:none;
+  }
+  .cel-close:active{background:#00e8a3}
+
+  /* Animations */
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .progress-block,.stats-grid,.input-block,.hist-block{animation:fadeIn 0.4s ease both}
+  .stats-grid{animation-delay:0.1s}
+  .input-block{animation-delay:0.15s}
+  .hist-block{animation-delay:0.2s}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="header-badge"><span class="pulse"></span> Sparziel aktiv</div>
+        <div class="header-title">BMW E-Coupé ⚡</div>
+        <div class="header-sub">Ziel: 40.000 € · Elektro Traumauto</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-block">
+    <div class="big-amount" id="big-amount">0 €</div>
+    <div class="amount-sub">von 40.000 € gespart</div>
+    <div class="track">
+      <div class="fill" id="fill" style="width:0%">
+        <div class="fill-dot"></div>
+      </div>
+    </div>
+    <div class="progress-meta">
+      <span id="pct">0% erreicht</span>
+      <span id="rem">40.000 € fehlen</span>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-label">Fortschritt</div>
+      <div class="stat-val g" id="s-pct">0%</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Noch fehlen</div>
+      <div class="stat-val r" id="s-rem">40.000 €</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Einzahlungen</div>
+      <div class="stat-val" id="s-cnt">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Ø pro Einzahlung</div>
+      <div class="stat-val" id="s-avg">0 €</div>
+    </div>
+  </div>
+
+  <div class="input-block">
+    <div class="section-label">Betrag</div>
+    <div class="input-row">
+      <input class="euro-input" type="number" id="inp" placeholder="z.B. 200" inputmode="decimal" min="0">
+      <button class="btn-add" onclick="doAdd()">+ Einzahlen</button>
+    </div>
+    <div class="btn-sub-row">
+      <button class="btn-sub" onclick="doSub()">− Betrag abziehen</button>
+    </div>
+    <div class="quick-row">
+      <button class="qb" onclick="qa(50)">+50 €</button>
+      <button class="qb" onclick="qa(100)">+100 €</button>
+      <button class="qb" onclick="qa(200)">+200 €</button>
+      <button class="qb" onclick="qa(500)">+500 €</button>
+      <button class="qb" onclick="qa(1000)">+1.000 €</button>
+    </div>
+  </div>
+
+  <div class="hist-block">
+    <div class="hist-head">
+      <div class="section-label" style="margin:0">Verlauf</div>
+      <button class="clear-btn" onclick="clearAll()">Alles löschen</button>
+    </div>
+    <div class="hist-list" id="hist-list">
+      <div class="hist-empty">Noch keine Einträge</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="overlay">
+  <div class="cel-box">
+    <span class="cel-emoji">🎉</span>
+    <div class="cel-title">Ziel erreicht!</div>
+    <div class="cel-text">Du hast deine <strong style="color:var(--accent)">40.000 €</strong> zusammen!<br><br>Zeit für deinen E-Coupé! Genieße die Fahrt! ⚡🚗</div>
+    <button class="cel-close" onclick="document.getElementById('overlay').classList.remove('show')">Weiter geht's!</button>
+  </div>
+</div>
+
+<script>
+const GOAL = 40000;
+let savings = parseFloat(localStorage.getItem('ec_sav') || '0');
+let hist = JSON.parse(localStorage.getItem('ec_hist') || '[]');
+
+function fmt(n){
+  return Math.round(n).toLocaleString('de-DE') + ' €';
+}
+function fmtShort(n){
+  return Math.round(n).toLocaleString('de-DE') + ' €';
+}
+function persist(){
+  localStorage.setItem('ec_sav', savings);
+  localStorage.setItem('ec_hist', JSON.stringify(hist));
+}
+function toast(msg, dur=2200){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), dur);
+}
+function render(){
+  const s = Math.max(0, savings);
+  const pct = Math.min(100, (s / GOAL) * 100);
+  const rem = Math.max(0, GOAL - s);
+  document.getElementById('big-amount').textContent = fmt(s);
+  document.getElementById('fill').style.width = pct.toFixed(2) + '%';
+  document.getElementById('pct').textContent = pct.toFixed(1) + '% erreicht';
+  document.getElementById('rem').textContent = rem > 0 ? fmt(rem) + ' fehlen' : '🎉 Ziel erreicht!';
+  document.getElementById('s-pct').textContent = pct.toFixed(1) + '%';
+  document.getElementById('s-rem').textContent = rem > 0 ? fmtShort(rem) : '0 €';
+  const adds = hist.filter(h => h.t === '+');
+  document.getElementById('s-cnt').textContent = adds.length;
+  const avg = adds.length ? adds.reduce((a,b)=>a+b.v,0)/adds.length : 0;
+  document.getElementById('s-avg').textContent = fmtShort(avg);
+  renderHist();
+}
+function renderHist(){
+  const el = document.getElementById('hist-list');
+  if(!hist.length){ el.innerHTML='<div class="hist-empty">Noch keine Einträge</div>'; return; }
+  el.innerHTML = [...hist].reverse().slice(0,40).map(h=>{
+    const d = new Date(h.d);
+    const ds = d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+    const ts = d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="hi">
+      <div class="hi-left">
+        <div class="hi-name">${h.t==='+'?'Einzahlung':'Abzug'}</div>
+        <div class="hi-date">${ds} · ${ts}</div>
+      </div>
+      <div class="hi-amt ${h.t==='+'?'p':'n'}">${h.t}${Math.abs(h.v).toLocaleString('de-DE')} €</div>
+    </div>`;
+  }).join('');
+}
+function val(){
+  const v = parseFloat(document.getElementById('inp').value);
+  return (!v || v <= 0) ? null : v;
+}
+function doAdd(){
+  const v = val();
+  if(!v){ toast('Bitte Betrag eingeben'); return; }
+  savings += v;
+  hist.push({t:'+',v,d:new Date().toISOString()});
+  persist(); render();
+  document.getElementById('inp').value = '';
+  toast('✓ +' + v.toLocaleString('de-DE') + ' € gespart!');
+  if(savings >= GOAL) setTimeout(()=>document.getElementById('overlay').classList.add('show'), 500);
+}
+function doSub(){
+  const v = val();
+  if(!v){ toast('Bitte Betrag eingeben'); return; }
+  savings = Math.max(0, savings - v);
+  hist.push({t:'-',v,d:new Date().toISOString()});
+  persist(); render();
+  document.getElementById('inp').value = '';
+  toast('−' + v.toLocaleString('de-DE') + ' € abgezogen');
+}
+function qa(n){
+  savings += n;
+  hist.push({t:'+',v:n,d:new Date().toISOString()});
+  persist(); render();
+  toast('✓ +' + n.toLocaleString('de-DE') + ' € gespart!');
+  if(savings >= GOAL) setTimeout(()=>document.getElementById('overlay').classList.add('show'), 500);
+}
+function clearAll(){
+  if(!confirm('Wirklich alle Daten löschen?')) return;
+  savings=0; hist=[];
+  persist(); render();
+  toast('Alle Daten gelöscht');
+}
+document.getElementById('inp').addEventListener('keydown', e=>{ if(e.key==='Enter') doAdd(); });
+render();
+</script>
+</body>
+</html>
